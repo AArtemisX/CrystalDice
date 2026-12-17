@@ -1,0 +1,30 @@
+.district-chat.dc-palace{left:auto;right:18px}.dc-palace .dc-panel{left:auto;right:0}.dc-bubble-toggle{border:1px solid #badce9;border-radius:10px;background:#fff;color:#294c65;min-width:36px;min-height:36px;cursor:pointer}.dc-bubble-toggle[aria-pressed=false]{opacity:.5}.cp-visitor-name{white-space:nowrap;border-radius:10px;background:#fffaf0ed;padding:3px 9px;color:#24412c;font:600 12px Kanit,sans-serif;text-align:center}.cp-speech{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:max-content;max-width:230px;max-height:110px;overflow:hidden;overflow-wrap:anywhere;padding:9px 12px;border:2px solid #d6c297;border-radius:14px;background:#fffdf7;color:#24412c;font:400 14px/1.4 Kanit,sans-serif;box-shadow:0 3px 9px #0002}.cp-social-count{position:absolute;top:80px;left:50%;transform:translateX(-50%);border-radius:12px;padding:5px 12px;background:#fffaf0ec;color:#24412c;font:500 12px Kanit,sans-serif}@media(max-width:600px){.district-chat.dc-palace{right:10px}.cp-social-count{top:115px;font-size:10px}}
+
+.cp-page .cp-social-count{z-index:5;display:flex;align-items:center;gap:7px;border:2px solid white;box-shadow:0 3px #caa47e;pointer-events:auto;cursor:pointer;white-space:nowrap;min-height:36px}
+.cp-social-count i{width:9px;height:9px;border-radius:50%;background:#2db796}
+.cp-social-count:disabled i{background:#efa436}
+.cp-person{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid #ecdac1;overflow-wrap:anywhere}
+.cp-person img{width:48px;height:54px;object-fit:cover;border:2px solid #8bd4c6;border-radius:15px}
+.cp-person small{display:block;color:#39716d}
+.cp-people dialog button{font:22px Kanit,sans-serif;cursor:pointer;color:#234757}
+.cp-visitor-name{font-size:13px;max-width:164px;overflow:hidden;text-overflow:ellipsis;background:#fffaf3;border:2px solid #e4a868;box-shadow:0 3px 8px #2c292522}
+.cp-visitor-name.is-self{background:#165e64;color:white;border-color:#adf0dd}
+.cp-speech{bottom:36px;left:50%;transform:translateX(-50%)}
+.cp-shell:has(.cp-panel) .cp-social-count{display:none}
+@media(max-height:510px){.cp-page .cp-social-count{top:74px;left:50%;transform:translateX(-50%);font-size:10px}}
+/* Channel picker (palace plan item 7) */
+.cp-channels{margin-top:14px;padding-top:12px;border-top:2px dashed #ecdac1}
+.cp-channels h3{margin:0 0 4px;font-size:17px;color:#24412c}
+.cp-channels p{margin:0 0 10px;font-size:13px;color:#51686a}
+.cp-channel-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.cp-channel-list button{display:grid;gap:2px;text-align:left;padding:9px 12px;border:2px solid #cfe9e2;border-radius:14px;background:#fff;color:#24412c;font:inherit;cursor:pointer}
+.cp-channel-list button small{color:#51686a;font-size:12px}
+.cp-channel-list button.is-current{border-color:#1d7a86;background:#e6faf6;cursor:default}
+.cp-channel-list button:disabled:not(.is-current){opacity:.55;cursor:not-allowed}
+.cp-class-form{display:grid;gap:6px;margin-top:12px}
+.cp-class-form label{font-weight:600;font-size:14px;color:#24412c}
+.cp-class-form span{display:flex;gap:8px}
+.cp-class-form input{flex:1;min-width:0;min-height:42px;padding:8px 12px;border:1px solid #bbdce9;border-radius:12px;font:inherit;text-transform:uppercase}
+.cp-class-form button,.cp-channel-leave{min-height:42px;padding:0 14px;border:0;border-radius:12px;background:#1d7a86;color:#fff;font:500 15px Kanit,sans-serif;cursor:pointer}
+.cp-class-form small{color:#b84450}
+.cp-channel-leave{width:100%;margin-top:10px;background:#fff0f1;color:#b84450;border:1px solid #f1b8bc}

@@ -1,0 +1,25 @@
+#palace-lobby .cs-wallet{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:5px 9px;border:1px solid #92ded9;border-radius:18px;color:#075660;background:#dcfffc;font-weight:600}
+#palace-lobby #avatar-letter.crystal-frame{border:3px solid #e29c28;box-shadow:0 0 0 2px #ffe99c,0 0 14px #f6b72b}
+#crystal-shop{box-sizing:border-box;width:min(94vw,610px);max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,24px);background:#fff9ed;border:3px solid white;border-radius:24px;color:#214452;font:16px/1.45 Kanit,system-ui,sans-serif;box-shadow:0 12px 50px #14345240}
+#crystal-shop::backdrop{background:#12304999}
+#crystal-shop header,#crystal-shop .cs-sum{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#crystal-shop h2,#crystal-shop h3{margin:5px 0;color:inherit}
+#crystal-shop button,#crystal-shop select{font:inherit;border-radius:13px;border:none;min-height:44px;padding:6px 10px}
+#crystal-shop button{background:#176e69;color:white;cursor:pointer;min-width:44px}
+#crystal-shop button:disabled{background:#e6ebec;color:#536269;cursor:default}
+#crystal-shop select{display:block;width:100%;max-width:100%;background:#eef8fa;color:#165159;margin:5px 0}
+#crystal-shop .cs-sum{border-radius:16px;color:white;background:linear-gradient(110deg,#125473,#107467);padding:14px;flex-wrap:wrap}
+#crystal-shop .cs-note{margin:10px 0;font-size:14px;color:#87511b}
+#crystal-shop details,#crystal-shop footer{background:#ffedc3;border-radius:12px;padding:10px;margin:8px 0;cursor:pointer}
+#crystal-shop article{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:16px;background:#fff;padding:10px;margin:6px 0;border:1px solid #e6ddcd}
+#crystal-shop article i{font:30px system-ui;text-align:center;color:#7d51ab}
+#crystal-shop small{display:block;font-size:14px;color:#52677a}
+#crystal-shop a{color:#076961;font-weight:600}
+@media(max-width:480px){
+ #palace-lobby .cs-wallet{font-size:12px;padding:3px 5px}
+ #crystal-shop article{grid-template-columns:34px minmax(0,1fr) auto;gap:6px;padding:7px}
+ #crystal-shop article:first-of-type>div{grid-column:2/-1}
+ #crystal-shop article:first-of-type button{grid-column:2/-1}
+ #crystal-shop button{padding:5px}
+ #crystal-shop small{font-size:13px}
+}

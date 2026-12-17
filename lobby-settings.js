@@ -1,0 +1,13 @@
+import {readDisplayMode,applyDisplayMode} from './display-mode.mjs';
+const trigger=document.querySelector('#lobby-settings-button');
+const dialog=document.querySelector('#lobby-settings');
+const select=document.querySelector('#lobby-display-mode');
+const media=matchMedia('(max-width: 600px), (pointer: coarse) and (max-height: 600px)');
+select.value=readDisplayMode();
+const apply=()=>applyDisplayMode(select.value,media.matches);
+apply();
+select.addEventListener('change',apply);
+media.addEventListener('change',apply);
+trigger.addEventListener('click',()=>{select.value=readDisplayMode();dialog.showModal();});
+dialog.querySelector('[data-close-settings]').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>trigger.focus());

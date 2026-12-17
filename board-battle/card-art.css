@@ -1,0 +1,72 @@
+/* One portrait master. Small inline artwork keeps its proportions in narrow panels. */
+img.crd-art{object-fit:contain;aspect-ratio:4/5;height:auto;max-width:100%;border-radius:10px;vertical-align:middle;box-shadow:0 2px 6px #19375126}
+img.crd-mini{width:34px;margin-inline-end:9px;border-radius:6px}
+img.crd-badge{width:64px;float:left;margin:0 12px 6px 0}
+img.crd-feature{display:block;width:min(184px,32dvh);margin:12px auto}
+.crd-rule,.prep-buffs>span,.learn-sheet{display:flow-root}
+.prep-buffs img,.learn-list img{float:left}
+.field-sheet button.folder{display:flex;align-items:center;line-height:1.35}
+.field-sheet button.folder img{flex:none}
+.cp-case-card img.crd-mini{width:24px;margin-right:5px}
+#return-art{float:left;margin-right:6px}
+.card-inventory-page .vault-card{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.card-inventory-page .vault-card-art,.card-inventory-page .detail-card-art{height:auto;aspect-ratio:4/5;width:100%;overflow:hidden}
+.card-inventory-page .vault-card-art>img,.card-inventory-page .detail-card-art>img{object-fit:contain}
+.card-inventory-page .vault-card-art>i{font:500 13px Kanit,sans-serif;background:#163651df}
+.card-inventory-page .vault-card-meta span,.card-inventory-page .vault-card footer b{font-size:13px}
+.card-inventory-page .vault-card>p{font-size:15px;color:#465e6a;flex:1}
+.card-inventory-page .vault-card h3{font-size:19px;line-height:1.3}
+.card-inventory-page .card-detail-dialog{max-height:90dvh;overflow:auto}
+#card-detail-content{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:22px}
+.crd-details{padding-top:12px;min-width:0;overflow-wrap:anywhere}
+.crd-details h2{font-size:clamp(21px,3vw,28px);line-height:1.2}
+.crd-details a{display:inline-block;padding:10px 13px;border-radius:14px;color:white;background:#166965;margin:4px 0;text-decoration:none}
+.crd-details a+a{background:#655493}
+.mission-grid .mission-card{grid-template-rows:auto auto 1fr auto auto auto;min-width:0}
+.mission-card .mission-face{display:grid;gap:10px;line-height:1.3}
+.mission-face img.crd-cover{width:100%;max-width:275px;justify-self:center;border-radius:15px}
+.mission-face small{font-size:13px}
+.mission-face b{font-size:19px;overflow-wrap:anywhere}
+.mission-grid .mission-actions button{min-height:44px;padding:8px 5px}
+.mission-card .mission-buff{align-content:center}
+.arena .cards{grid-template-columns:repeat(auto-fill,minmax(min(115px,100%),1fr));align-items:stretch}
+.cards button.card{display:flex;flex-direction:column;align-items:center;min-width:0;gap:5px;padding:7px;line-height:1.3;overflow-wrap:anywhere;border-radius:15px}
+.cards img.crd-hand{width:min(100%,108px);border-radius:9px}
+.cards .card small{font-size:12px;color:white}
+.cards button.card .card-buff{background:#fff3c5;color:#634100;padding:3px 6px;border-radius:7px}
+@media(min-width:1060px){.grid.mission-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:620px) and (max-width:1059px){.grid.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:619px){
+ .grid.mission-grid{grid-template-columns:minmax(0,1fr)}
+ .mission-card .mission-face{grid-template-columns:minmax(85px,34%) minmax(0,1fr)}
+ .mission-card .mission-actions{grid-template-columns:1fr 1fr}
+ #card-detail-content{grid-template-columns:1fr;gap:5px}
+ #card-detail-content .detail-card-art{width:min(62%,30dvh);margin:auto}
+ .card-inventory-page .card-detail-dialog{padding:18px}
+ .crd-details{padding-top:0}
+ .card-inventory-page .card-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card-inventory-page .vault-card{padding:8px;border-radius:16px}
+ .card-inventory-page .vault-card h3{font-size:16px}
+ .card-inventory-page .vault-card>p{font-size:14px}
+ .card-inventory-page .vault-card-meta span{font-size:12px}
+ img.crd-badge{width:47px}
+}
+.card-inventory-page .vault-card-meta{flex-wrap:wrap;gap:4px;align-items:center}
+.vault-card-meta strong{color:#1a656b;font-size:14px}
+@media(max-width:619px){
+ .card-inventory-page .card-inventory-shell{width:calc(100% - 16px);padding-top:10px}
+ .card-inventory-page .card-vault-header{gap:8px;padding:12px}
+ .card-inventory-page .card-vault-header p,.card-inventory-page .card-vault-links span,.card-inventory-page .card-vault-heading small{display:none}
+ .card-inventory-page .card-vault-header h1{margin:0;font-size:22px}
+ .card-inventory-page .card-vault-links{grid-template-columns:1fr 1fr;margin:12px 0}
+ .card-inventory-page .card-vault-links a{min-height:46px;padding:8px;text-align:center;align-content:center;font-size:14px}
+ .card-inventory-page .card-vault-content{padding:10px}
+ .card-inventory-page .card-vault-heading{gap:4px;margin-bottom:10px}
+ .card-inventory-page .card-vault-heading h2{font-size:22px}
+ .card-inventory-page .card-vault-heading p{padding:0;margin:0;font-size:14px;background:transparent}
+ .lab-banner.panel{gap:12px}
+ .lab-banner.panel h1{font-size:24px;margin:4px 0}
+ .lab-banner.panel p{font-size:14px;margin:6px 0}
+ .lab-banner.panel .power{padding:12px}
+ .lab-banner.panel .power h2{margin:0;font-size:20px}
+}

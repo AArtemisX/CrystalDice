@@ -1,0 +1,1 @@
+export function canShowRoomInvite(pathname,roomStatus){const page=pathname.split('/').pop();if(['map-3d.html','game.html','login.html','reset-password.html','confirm-email.html','index.html'].includes(page))return false;if(page==='ai-world.html')return roomStatus!=='PLAYING';if(page==='online-room.html')return ['WAITING','FINISHED'].includes(roomStatus);return true;}

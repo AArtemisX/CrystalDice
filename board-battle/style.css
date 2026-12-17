@@ -1,0 +1,151 @@
+*{box-sizing:border-box}
+:root{font-family:Kanit,sans-serif;color:#203e53;background:#eaf5ea;font-weight:400;--teal:#157673;--muted:#516e78}
+body{margin:0;background:linear-gradient(160deg,#a1e2f3,#d9f4e8 48%,#fff0d6) fixed;min-height:100dvh;padding:0 20px 60px}
+a{color:inherit;text-decoration:none}
+main,.top{max-width:1180px;margin:auto}
+.top,.line,.section-head,.brand,nav,.actions,.seat,.agent,.case,.legend{display:flex;align-items:center;gap:12px}
+.top,.line,.section-head{justify-content:space-between}
+.top{padding:18px 0}.brand{font-weight:600}.brand img{width:72px;height:52px;object-fit:contain}
+nav{border-radius:22px;background:#fff8e8;padding:5px;gap:2px;box-shadow:0 3px #689bad55}
+nav a{padding:10px 16px;border-radius:17px;font-weight:500}
+nav a[aria-current],nav a:hover{background:var(--teal);color:white}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,48px);line-height:1.2;margin:9px 0}
+h2{font-size:22px}h3{font-size:18px}p{margin:9px 0;line-height:1.6;color:var(--muted)}
+small{display:block;font-size:13px;font-weight:500;color:var(--teal)}
+button,select,input{font:inherit;border-radius:14px;min-height:44px;border:0;padding:9px 14px}
+button{background:var(--teal);color:#fff;cursor:pointer;font-weight:500;box-shadow:0 3px #104c51}
+button:disabled{opacity:.52;cursor:default;box-shadow:none}
+button:enabled:hover{filter:brightness(1.08);transform:translateY(-1px)}
+:focus-visible{outline:3px solid #f09936;outline-offset:2px}
+button.gold,.balance{background:#ffd063;color:#603909;box-shadow:0 3px #d4912e}
+button.soft{background:#e4f3f2;color:#195761;box-shadow:0 3px #bcdada}
+select,input:not([type=checkbox]){display:block;width:100%;background:white;border:2px solid #c9dfdf;color:#204157;margin-top:5px}
+label{display:block;margin-top:12px;font-size:15px}
+.link{display:inline-block;color:#12675e;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.panel,dialog{border:3px solid white;background:#fffbf2;border-radius:26px;box-shadow:0 5px #e4c59c,0 13px 24px #305e771a;padding:22px;color:inherit}
+dialog{width:min(530px,94vw);max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#17314a75;backdrop-filter:blur(4px)}
+#notice{position:fixed;z-index:50;left:50%;bottom:36px;transform:translateX(-50%);max-width:94vw;width:max-content;background:#193a4e;color:#fff;padding:12px 20px;border-radius:15px}
+.lab-banner,.battle-banner{background:linear-gradient(90deg,#fff9eb 20%,#fff9ebdf 44%,#ffffff00 95%),url('../assets/Dreamy AI Sky City Board Game.png') center 44%/cover;padding:30px}
+.lab-banner{display:grid;grid-template-columns:1fr minmax(300px,38%);gap:24px;align-items:center}
+.lab-banner>div:first-child{max-width:405px}
+.balance{display:inline-block;border-radius:14px;padding:8px 14px;margin:10px 14px 0 0}
+.power{background:#174e61f7;color:white;border-radius:23px;padding:20px}
+.power p,.power small{color:#daf5f4}.power details{font-size:14px}
+details{margin-top:16px}summary{cursor:pointer;font-weight:500}
+main>h2,.section-head{margin:32px 0 12px}
+.grid,.columns,.pair,.arena,.cards{display:grid;gap:16px}
+.grid{grid-template-columns:repeat(3,1fr)}
+.case,.agent{padding:15px;text-align:left;min-width:0}
+.case i{border-radius:17px;display:grid;place-items:center;font:32px sans-serif;background:#b7ece0;width:56px;height:56px}
+.case:nth-child(2) i{background:#ffdab9}.case:nth-child(3) i{background:#e4d4ff}
+.case span,.seat span{flex:1}.case b{font-size:18px}
+.agent img{width:84px;height:106px;object-fit:cover;border-radius:16px}
+.agent button{margin-top:8px;font-size:14px}
+.award{margin-top:18px;color:var(--teal);font-size:18px}
+.exercise,.waiting{max-width:770px;margin:25px auto;padding:clamp(16px,4vw,38px)}
+.steps,.options{display:grid;gap:8px;padding:0;list-style:none}
+.steps{grid-template-columns:repeat(5,1fr);margin:24px 0}
+.steps li{border-top:5px solid #d6e4e5;padding:8px 0;font-size:14px}
+.steps .active{border-color:#f29c37;color:#94421f;font-weight:600}
+.steps .done{border-color:var(--teal);color:var(--teal)}
+.facts{background:#dcf3ed;padding:8px 16px;border-radius:16px;margin:14px 0}
+.options button{background:#fff;color:#193847;border:2px solid #c2dcdf;text-align:left;min-height:58px;box-shadow:none}
+.options [aria-pressed=true]{background:#daf3e1;border-color:#137873}
+.options button.clue{background:#24566d;color:white}
+.feedback{color:#a04322}
+.columns,.pair{grid-template-columns:1fr 1fr;align-items:start;margin:20px 0}
+.pair{align-items:end;margin:4px 0 20px}
+hr{border:1px solid #ede6d4;margin:24px 0}
+.entry,.seat{padding:10px 0;border-bottom:1px solid #e0e3da;overflow-wrap:anywhere}
+.seat img{width:44px;height:50px;border-radius:13px;border:3px solid var(--team);object-fit:cover}
+.seat b{color:var(--team)}
+.actions,.legend,.line{flex-wrap:wrap}
+.actions{margin:16px 0}
+.arena{grid-template-columns:1.42fr 1fr;align-items:start}
+.room-head{margin-bottom:16px;overflow-wrap:anywhere}
+.board{aspect-ratio:1;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);gap:4px;background:#257e86;padding:9px;border-radius:26px;box-shadow:0 6px #195869}
+.tile{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;background:#fff7e8;color:#334357;font-size:23px;border:3px solid var(--owner);box-shadow:0 2px #174e62}
+.tile small,.tile b{position:absolute;left:4px;top:0;font:700 11px/1.4 sans-serif;color:#274458}
+.tile b{left:auto;right:3px}
+.tile span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tile img{width:67%;max-height:80%;object-fit:cover;border-radius:50%;aspect-ratio:1;border:3px solid;background:white;box-shadow:0 2px 4px #18374a55}
+.tile img+img{margin-left:-48%}
+.DATA_NODE{background:#a7ebd8}.BLACK_MARKET{background:#ffd67d}.CRISIS_ZONE{background:#ffa89e}.CORE_CHAMBER{background:#d9c7ff}.SECURITY_CHECK{background:#bee4fc}
+.city{grid-column:2/9;grid-row:2/9;display:grid;place-items:center;border-radius:16px;background:url('../assets/Dreamy AI Sky City Board Game.png') center/cover}
+.city section{background:#fffaf1f2;padding:18px 26px;border:3px solid white;border-radius:24px;text-align:center;box-shadow:0 6px 26px #20495b44}
+.city strong{display:block;font-size:38px;line-height:1.25}
+meter{accent-color:#168881;width:100%}
+.legend{margin-top:16px;padding:12px 18px;font-size:13px}
+.ability{padding:14px;border-radius:16px;background:#e6f5f0;margin:14px 0}.ability button{margin-top:8px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:8px;margin-top:14px}
+.card{min-height:88px;font-size:14px;padding:8px}.card.Rogue{background:#ad435c}.card.Neutral{background:#655493}
+.card small{color:#ffefc6;font-size:11px}
+@media(max-width:880px){
+ .grid{grid-template-columns:repeat(2,1fr)}.arena,.columns,.lab-banner{grid-template-columns:1fr}
+ .board{max-width:630px;margin:auto}.lab-banner,.battle-banner{background-color:#fff8ec;background-blend-mode:normal,soft-light}
+}
+@media(max-width:600px){
+ body{padding:0 10px 34px}.top{gap:7px;flex-direction:column;padding:10px 0}.brand img{width:44px;height:30px}
+ nav a{padding:10px;font-size:14px}.panel{padding:14px;border-radius:20px}.grid{grid-template-columns:1fr}
+ .steps li{font-size:11px}.steps{gap:4px}.board{gap:2px;padding:5px;border-radius:16px}
+ .tile{font-size:16px;border:2px solid var(--owner);border-radius:8px}.tile small,.tile b{font-size:8px;left:1px;top:0}.tile b{left:auto}
+ .city section{padding:12px}.city strong{font-size:25px}.city p{font-size:13px}
+ .legend{font-size:11px;gap:8px}.pair{gap:8px}.pair select{padding:8px}
+}
+
+.bb-away[hidden],.bb-connection[hidden]{display:none}
+.seat .bb-away,.bb-connection{background:#fff0cc;color:#814517;border-radius:10px;padding:2px 8px;font-weight:700}
+.bb-connection{position:sticky;top:0;z-index:10;text-align:center;padding:10px}
+.prep{padding:14px 16px;background:#e2f4ed;border-radius:18px;margin:14px 0;color:#214d53;font-size:15px}
+.prep-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.prep-stats span{border-radius:12px;padding:9px 4px;background:#fffcf2;text-align:center}
+.prep-stats b{font-size:19px}
+.prep-stats em{font-style:normal;background:#ffda81;border-radius:8px;padding:0 4px;color:#603909}
+.prep .actions{margin:10px 0 0;gap:8px}
+.prep button{font-size:14px;padding:8px 12px}
+#lumi-quest{padding:0;width:min(94vw,890px);max-width:96vw;max-height:94dvh;border:0;border-radius:24px;background:#fffbf2;color:#203e53;overscroll-behavior:contain}
+@media(max-width:550px){.prep-stats{grid-template-columns:1fr 1fr}.prep .line{flex-wrap:wrap}.prep{padding:10px}}
+.world-panel{min-width:0}
+.world-stats{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#174255;color:#fff5ce;border-radius:20px 20px 0 0;white-space:nowrap}
+.world-stats meter{flex:1;min-width:24px}
+#world-slot{position:relative;background:#9fdcf2;border-radius:0 0 20px 20px;overflow:hidden;box-shadow:0 5px #47839a}
+#world-slot:has(.world-scene){aspect-ratio:1.16}
+.world-scene{position:absolute;inset:0;touch-action:none}
+.world-scene:not([data-ready]){opacity:0;pointer-events:none}
+#world-slot:has(.world-scene:not([data-ready])):after{content:'กำลังเปิดเมือง 3D…';position:absolute;inset:0;display:grid;place-items:center;color:#184559;font-weight:600;background:linear-gradient(#d7f9ff99,#fbf3dfdd),url('../assets/Dreamy AI Sky City Board Game.png') center/cover}
+.world-help{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.world-help select{width:118px;margin:0;padding:6px;font-size:14px}
+.world-panel:not(:has([data-ready])) .world-help{display:none}
+.world-panel .legend{flex-wrap:wrap;justify-content:center}
+.arena{grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr)}
+.arena .seat span{min-width:0;overflow-wrap:anywhere}
+.room-head h2{overflow-wrap:anywhere}
+@media(max-width:900px){.arena{grid-template-columns:minmax(0,1fr)}.room-head{flex-wrap:wrap}.world-stats{font-size:13px;padding:10px;gap:7px}.world-panel .legend{margin:8px auto;padding:6px}}
+@media(max-width:480px){.world-panel .legend{display:none}.room-head h2{font-size:17px}.room-head{gap:6px}.arena .moves{padding:12px}.room-head button{padding:6px 10px}.world-stats{font-size:12px}.top{padding:7px 0}}
+@media(max-width:760px){
+ body[data-room-status] .district-chat{left:auto;right:8px;bottom:8px}
+ body[data-room-status] .dc-panel{left:auto;right:0}
+ body[data-room-status] .dc-launch{width:42px;height:42px}
+ body[data-room-status] .moves{padding-bottom:56px}
+ body[data-room-status] .seat{padding-right:36px}
+}
+/* Card hub: one mission and one buff per action card */
+.mission-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.mission-card{display:grid;gap:10px;padding:16px;align-content:start;border-top:6px solid #6754a5}
+.mission-card.Guardian{border-top-color:#147e82}.mission-card.Rogue{border-top-color:#bc4858}
+.mission-card.is-focus{box-shadow:0 0 0 4px #f6c453}
+.mission-face{display:flex;gap:12px;align-items:center}
+.mission-face i{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;font:30px sans-serif;font-style:normal;background:#ece6ff}
+.Guardian .mission-face i{background:#cdeeea}.Rogue .mission-face i{background:#fbdde2}
+.mission-face b{display:block;font-size:18px}
+.mission-text{margin:0;font-size:14px;color:#4f5f63}
+.mission-buff{border-radius:14px;padding:9px 12px;background:#f3efe6;color:#6e6a60;font-size:14px;display:grid;gap:2px}
+.mission-buff.has-buff{background:#fff4cf;color:#6b4a00}
+.mission-quest{display:grid;gap:2px;font-size:14px}.mission-quest small{color:#51686a}
+.mission-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mission-actions button{font-size:14px;padding:8px 10px}
+.mission-shards{color:#51686a}
+.prep-buffs{display:grid;gap:4px;margin:8px 0;font-size:14px}.prep-buffs span{background:#fff4cf;border-radius:10px;padding:5px 9px}.prep-buffs small{display:block;color:#6e6a60}
+.card-buff{display:block;font-style:normal;font-size:12px;color:#8a5a00;margin-top:3px}
+p.card-buff{font-size:14px;background:#fff4cf;border-radius:10px;padding:6px 10px}
+@media (max-width:640px){.mission-actions{grid-template-columns:1fr}}

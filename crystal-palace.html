@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#bfe9f7" />
+  <title>Crystal Palace — Ai District</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/ai-district-logo.png" />
+  <link rel="stylesheet" href="crystal-palace/crystal-palace.css?v=cp-4" />
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "react/jsx-dev-runtime": "https://esm.sh/react@18.3.1/jsx-dev-runtime",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "three": "https://esm.sh/three@0.170.0",
+        "three/addons/": "https://esm.sh/three@0.170.0/examples/jsm/",
+        "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js",
+        "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.17.10?external=react,react-dom,three",
+        "@react-three/drei": "https://esm.sh/@react-three/drei@9.117.3?external=react,react-dom,three,@react-three/fiber"
+      }
+    }
+  </script>
+  <script type="module" src="crystal-palace/app.js?v=palace-case-20261213"></script>
+<link rel="stylesheet" href="chat-widget.css?v=palace-social-20261017"><link rel="stylesheet" href="crystal-palace/social.css?v=20261017"><script type="module" src="chat-widget.js?v=palace-social-20261017"></script> 
+  <link rel="stylesheet" href="lobby-settings.css">
+  <link rel="stylesheet" href="social-bell.css">
+  <link rel="stylesheet" href="avatar-picker.css">
+  <link rel="stylesheet" href="crystal-palace/lobby.css">
+<link rel="stylesheet" href="board-battle/lesson.css">
+  <link rel="stylesheet" href="crystal-palace/case.css?v=case-1">
+  <link rel="stylesheet" href="friend-room-ui.css">
+<link rel="stylesheet" href="board-battle/card-art.css">
+<link rel="stylesheet" href="crystal-palace/shop.css">
+<link rel="stylesheet" href="crystal-palace/palace-ui.css">
+<link rel="stylesheet" href="board-battle/skins.css">
+</head>
+<body class="cp-page">
+  <dialog id="palace-hub" aria-labelledby="hub-title">
+    <header><div><small>CRYSTAL PALACE</small><h2 id="hub-title"></h2></div><button type="button" data-hub-close aria-label="ปิดหน้าต่าง">×</button></header>
+    <nav aria-label="หมวดเมนู"></nav><div class="hub-view"></div>
+  </dialog>
+  <aside id="photo-tools" hidden aria-label="เครื่องมือถ่ายภาพ">
+    <button data-photo="out" aria-label="ซูมออก">−</button><button data-photo="in" aria-label="ซูมเข้า">+</button>
+    <button data-photo="snap">ถ่ายภาพ</button><button data-photo="reset">จัดกล้อง</button><button data-photo="exit" aria-label="ออกจากโหมดถ่ายภาพ">×</button>
+    <small role="status">ลากเพื่อหมุนกล้อง · Esc เพื่อกลับ</small>
+  </aside>
+  <div id="palace-root"></div>
+  <div id="palace-loading" class="cp-loading" role="status"><div>กำลังเปิดประตู Crystal Palace…<br><button type="button" class="cp-btn cp-btn-soft" data-palace-menu>เปิดเมนูเกมแบบเบา</button></div></div>
+  <dialog id="palace-menu" class="pl-dialog" aria-labelledby="menu-title">
+    <header><div><small>AI DISTRICT</small><h2 id="menu-title">เมนูวัง</h2></div>
+      <form method="dialog"><button aria-label="ปิดเมนู">×</button></form>
+    </header>
+    <a class="pm-feature" href="ai-world.html"><span>AI World<small>Guardian vs Rogue · เพื่อน / บอท</small></span><b>▶</b></a>
+    <nav aria-label="จุดหมายในเกม">
+      <a href="character-selection.html"><i>♙</i>ตัวละคร</a>
+      <a href="card-inventory.html"><i>▤</i>คลังการ์ด</a>
+      <a href="power-lab.html"><i>✦</i>ภารกิจ 5E และบัฟ</a>
+      <a href="learning.html"><i>▥</i>บทเรียน</a>
+      <a href="friends.html"><i>♧</i>เพื่อนและแชต</a>
+      <a href="friends.html?action=add"><i>＋</i>เพิ่มเพื่อน</a>
+      <a href="action-card-preview.html"><i>▧</i>สมุดภาพ 12 ใบ</a>
+      <button type="button" data-crystal-shop><i>💎</i>ร้าน Crystal</button>
+      <button type="button" data-camera><i>◉</i>ถ่ายภาพ</button>
+      <button type="button" data-open-daily><i>✓</i>ภารกิจวันนี้</button>
+      <button type="button" data-settings><i>⚙</i>ตั้งค่าและบัญชี</button>
+    </nav>
+    <footer><a href="crystal-palace.html?view=list" data-view-link>ใช้วังแบบรายการ</a>
+      <button type="button" data-centre>จัดกล้องให้ตรง</button></footer>
+  </dialog>
+  <script src="crystal-palace/menu.js"></script>
+  <div id="palace-lobby" hidden>
+    <div class="pl-player pl-surface">
+      <button id="avatar-letter" aria-label="เปลี่ยนรูปโปรไฟล์">…</button>
+      <div><strong id="nav-player-name"></strong><small>Lv. <b id="player-level">–</b> · <b id="player-xp">–</b> XP</small></div>
+      <button class="cs-wallet" type="button" data-crystal-shop aria-label="เปิดร้าน Crystal" title="ร้าน Crystal">💎 <b id="crystal-total">–</b></button>
+    </div>
+    <nav class="pl-controls" aria-label="เมนูผู้เล่น">
+      <button class="pl-surface pl-photo" title="โหมดถ่ายภาพ" aria-label="โหมดถ่ายภาพ" data-camera><svg viewBox="0 0 32 32"><path fill="#b8a3ee" d="M3 10h6l3-4h8l3 4h6v17H3Z"/><circle cx="16" cy="18" r="6" fill="#fff9e3"/><circle cx="16" cy="18" r="3" fill="#56c8c0"/></svg></button>
+      <button id="notification-button" class="pl-surface" aria-label="การแจ้งเตือน" title="การแจ้งเตือน">
+        <svg viewBox="0 0 32 32"><path fill="#ffbf51" d="M13 6a3 3 0 0 1 6 0M5 23q3-4 3-10a8 8 0 0 1 16 0q0 6 3 10Z"/><path d="M13 26q3 5 6 0"/></svg>
+        <b id="notification-count" hidden></b>
+      </button>
+      <button id="lobby-settings-button" class="pl-surface" aria-label="ตั้งค่า" title="ตั้งค่า" aria-haspopup="dialog">
+        <svg viewBox="0 0 32 32"><path fill="#92dcd6" d="m13 3 6 0 1 4 3 2 4-1 3 5-3 3 0 2 2 3-3 5-4-1-2 1-1 4h-6l-1-4-3-2-4 1-3-5 3-3v-3l-2-3 3-5 4 2 2-1Z"/><circle cx="16" cy="16" r="5" fill="white"/></svg>
+      </button>
+    </nav>
+    <button class="pl-quest pl-surface" data-open="pl-progress" aria-haspopup="dialog">
+      <span class="pl-eyebrow">ภารกิจวันนี้ <b id="mission-reward"></b></span>
+      <strong id="mission-title">กำลังโหลด…</strong>
+      <span class="pl-track"><i id="mission-progress-bar"></i></span><small id="mission-progress-text"></small>
+    </button>
+    <nav class="pl-dock pl-surface" aria-label="ทางลัดในวัง">
+      <button data-hub="hero" aria-haspopup="dialog">
+        <svg viewBox="0 0 36 36"><path fill="#6bcac4" d="M4 32q0-13 14-13t14 13Z"/><circle cx="18" cy="12" r="9" fill="#ffdbad"/><path fill="#975844" d="M8 13Q5 2 18 2t10 12l-6-6q-5 6-14 5Z"/></svg>ตัวละคร
+      </button>
+      <a href="card-inventory.html">
+        <svg viewBox="0 0 36 36"><rect x="5" y="5" width="18" height="25" rx="3" transform="rotate(-12 14 18)" fill="#ffc163"/><rect x="12" y="5" width="19" height="26" rx="3" transform="rotate(10 21 18)" fill="#b49be8"/><path fill="#fff6d2" d="m22 11 4 7-6 6-4-7Z"/></svg>คลังการ์ด
+      </a>
+      <a href="power-lab.html" data-hub="missions">
+        <svg viewBox="0 0 36 36"><path fill="#7fc9fa" d="M2 8q9-4 16 1 7-5 16-1v23q-10-4-16 0-6-4-16 0Z"/><path fill="#fff5da" d="M5 4q7-1 13 4 6-5 13-4v21q-7-1-13 4-6-5-13-4ZM18 8v21"/></svg>เรียนรู้
+      </a>
+      <button data-crystal-shop type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="13" width="24" height="19" rx="3" fill="#fff0cc"/><path fill="#fb9778" d="M6 5h24l4 9q-3 7-8 2-4 5-8 0-4 5-8 0-5 5-8-2Z"/><path fill="#58c9bd" d="M14 32V21h8v11Z"/><path stroke="#fff5df" d="m13 7-2 7m12-7 2 7"/></svg>ร้านค้า</button>
+      <button data-open="pl-friends" aria-haspopup="dialog">
+        <svg viewBox="0 0 36 36"><path fill="#82c796" d="M14 30q0-12 10-12t10 12Z"/><circle cx="24" cy="12" r="7" fill="#ffda9f"/><path fill="#fc967e" d="M2 32q0-12 11-12t11 12Z"/><circle cx="13" cy="13" r="8" fill="#ffd7bc"/></svg>เพื่อน
+      </button>
+      <a class="pl-play" href="ai-world.html"><svg viewBox="0 0 32 32"><path fill="#fffbea" d="M8 4 28 16 8 28Z"/></svg><span>เริ่มเกม<small>AI WORLD</small></span></a>
+    </nav>
+    <dialog id="pl-squad" class="pl-dialog" aria-labelledby="pl-team-title">
+      <header><h2 id="pl-team-title">ตัวละคร</h2><button aria-label="ปิด" data-close>×</button></header>
+      <section id="lobby-squad">
+        <div class="pl-hero"><div class="lg-squad-portrait"><img src="assets/ai-district-logo.png" alt=""></div>
+          <div><h3 class="lg-squad-name">กำลังโหลดทีม…</h3><p class="lg-squad-preset"></p></div>
+        </div>
+        <p class="pl-draw-note">ใช้การ์ดได้ทันที · ผ่านภารกิจ 5E เพื่อเปิดสกิลประจำตัว</p>
+      </section>
+      <footer><a href="ai-world.html">AI World</a><a href="character-selection.html">เปลี่ยนตัวละคร</a><a href="action-card-preview.html">สมุดภาพการ์ด</a></footer>
+    </dialog>
+    <dialog id="pl-progress" class="pl-dialog" aria-labelledby="pl-progress-title">
+      <header><h2 id="pl-progress-title">ภารกิจและความก้าวหน้า</h2><button aria-label="ปิด" data-close>×</button></header>
+      <h3 id="pl-daily-title"></h3><p id="mission-description"></p><p id="pl-daily-status"></p>
+      <div class="pl-line">บทเรียนที่ผ่าน <b id="lesson-count">–</b></div>
+      <div class="pl-track"><i id="learning-progress-bar"></i></div>
+      <div class="pl-line">ไอเทมในกระเป๋า <b id="item-count">–</b></div>
+      <div class="pl-line">ตัวละครในเกม <b id="character-count">–</b></div>
+      <footer><a href="power-lab.html">การ์ดและภารกิจ</a><a href="learning.html">ไปที่บทเรียน</a><a href="card-inventory.html">เปิดคลังการ์ด</a></footer>
+    </dialog>
+    <dialog id="pl-friends" class="pl-dialog" aria-labelledby="pl-friends-title">
+      <header><h2 id="pl-friends-title">เพื่อนของฉัน · <span id="lobby-friend-count">–</span></h2><button aria-label="ปิด" data-close>×</button></header>
+      <p class="players-online">ผู้เล่นออนไลน์ทั้งหมด <strong>–</strong> คน</p>
+      <div id="lobby-friend-preview">กำลังโหลดเพื่อน…</div>
+      <footer><a href="friends.html">ดูเพื่อนทั้งหมด</a><a href="friends.html?action=add">เพิ่มเพื่อน</a></footer>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </div>
+  <dialog id="lobby-settings" class="lobby-settings" aria-labelledby="lobby-settings-title">
+<header><h2 id="lobby-settings-title">ตั้งค่า</h2><button type="button" data-close-settings aria-label="ปิดตั้งค่า">×</button></header>
+<label for="lobby-display-mode">รูปแบบหน้าจอเกม</label>
+<select id="lobby-display-mode"><option value="auto">อัตโนมัติ</option><option value="mobile">มือถือ</option><option value="pc">PC</option></select>
+<p>เลือกไว้ก่อนเข้าเกมได้ ระบบจำค่าสำหรับเครื่องนี้ และใช้กับหน้าห้องและระหว่างเล่น AI World</p>
+<label for="palace-quality">คุณภาพกราฟิกในวัง</label>
+<select id="palace-quality"><option value="auto">อัตโนมัติ (ปรับตามเครื่องและความลื่น)</option><option value="high">สูง · คมและมีเงาละเอียด</option><option value="medium">กลาง</option><option value="low">ต่ำ · วังแบบเบา ไม่มีเงาและสวนนอกอาคาร</option></select>
+<p>มีผลทันที ระบบจำค่าสำหรับเครื่องนี้ <span id="palace-quality-now"></span> · เฟรมเรตตอนนี้ <output id="palace-fps">–</output> FPS</p>
+<button type="button" id="logout-button">ออกจากระบบ</button>
+</dialog>
+  <noscript>กรุณาเปิดใช้งาน JavaScript เพื่อเข้าชม Crystal Palace</noscript>
+</body>
+</html>

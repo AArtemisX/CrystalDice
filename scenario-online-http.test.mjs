@@ -1,0 +1,60 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {once} from 'node:events';
+const revoked=new Set();
+const actualFetch=globalThis.fetch;process.env.AI_DISTRICT_PORT='0';
+const cards=[['patch-update','SUPPORT'],['firewall-guard','DEFENSE'],['energy-boost','SUPPORT']].map(([id,card_type])=>({id,name:id,card_type,en_cost:1,is_starter:true,is_active:true}));
+globalThis.fetch=async(url,options)=>{if(String(url).startsWith('https://urkimjcqsfidxwnnrclc.supabase.co')){const token=options.headers.Authorization.slice(7);if(!['account-1','account-2','account-3','account-4'].includes(token))return new Response('{}',{status:401});if(String(url).includes('/auth/v1/user'))return Response.json({id:token});if(String(url).includes('/friendships?'))return Response.json(decodeURIComponent(String(url)).includes('account-3')?[]:[{user_a:'account-1',user_b:'account-2'}]);if(String(url).includes('/profiles?'))return Response.json([{display_name:'Verified '+token}]);if(String(url).includes('/action_cards?'))return Response.json(revoked.has(token)?cards.map(card=>({...card,is_starter:false,is_active:false})):cards);if(String(url).includes('/user_card_unlocks?'))return Response.json([]);return new Response('{}',{status:404});}return actualFetch(url,options);};
+const {server}=await import('./scenario-online-server.mjs');if(!server.listening)await once(server,'listening');const base='http://127.0.0.1:'+server.address().port;
+async function api(token,route,input,origin='http://127.0.0.1:4174'){const res=await actualFetch(base+'/api/'+route,{method:input?'POST':'GET',headers:{Authorization:'Bearer '+token,Origin:origin,...(input?{'Content-Type':'application/json'}:{})},body:input?JSON.stringify(input):undefined});return {status:res.status,data:await res.json()};}
+test('HTTP authenticates before membership/commands; CORS and one board with faction-based draws; two independent clients share result',async()=>{try{
+ assert.equal((await api('invalid','create',{})).status,400);assert.equal((await api('account-1','create',{},'https://untrusted.invalid')).status,403);
+ assert.equal((await api('invalid','world-chat')).status,400);
+ const chat=await api('account-1','world-chat',{body:'HTTP world QA',sender_id:'account-2',display_name:'Fake'});assert.equal(chat.status,200);assert.equal(chat.data.sender_id,'account-1');assert.equal(chat.data.display_name,'Verified account-1');assert.equal((await api('account-2','world-chat')).data[0].body,'HTTP world QA');assert.equal((await api('account-1','world-chat',{body:'spam'})).data.error,'CHAT_RATE_LIMIT');
+ const a='account-1',b='account-2',c='account-3',d='account-4';
+ const setup={characterId:'milo',faction:'Guardian',maxPlayers:4,password:'Private 2-4',playerName:'spoof'};
+ const rogue={...setup,faction:'Rogue',characterId:'mamasan'};
+ const game=(uid,route,input)=>api(uid,'board-battle/'+route,input);
+ for(const route of ['create','join','action','room','rooms'])assert.equal((await api(a,route,{})).status,410);
+ const {code}= (await game(a,'rooms',setup)).data;assert.ok(code);
+ const view=async uid=>(await game(uid,'room?code='+code)).data;
+ const act=async(uid,type,options={})=>game(uid,'action',{code,type,revision:(await view(uid)).revision,...options});
+ const list=(await game(b,'rooms')).data;
+ assert.equal(list[0].requiresPassword,true);
+ assert.doesNotMatch(JSON.stringify(list),/Private 2-4|passwordHash|salt/);
+ assert.equal((await api(b,'friend-room?friend='+a)).data.code,code);
+ assert.equal((await api(a,'invite-friend',{code,friendId:c})).data.error,'NOT_FRIENDS');
+ const {id}=(await api(a,'invite-friend',{code,friendId:b})).data;
+ assert.equal((await api(b,'room-invites')).data[0].id,id);
+ assert.equal((await api(c,'decline-invite',{id})).data.error,'INVITE_UNAVAILABLE');
+ assert.equal((await api(b,'accept-invite',{...rogue,id,password:'bad'})).data.error,'INCORRECT_PASSWORD');
+ assert.equal((await api(b,'accept-invite',{...rogue,id})).data.members[1].name,'Verified '+b);
+ assert.equal((await api(b,'room-invites')).data.length,0);
+ assert.equal((await game(c,'room?code='+code)).status,400);
+ assert.equal((await act(b,'kick',{targetId:a})).status,400);
+ assert.equal((await act(a,'kick',{targetId:b})).status,200);
+ assert.equal((await game(b,'join',{...rogue,code,password:''})).status,400);
+ assert.equal((await game(b,'join',{...rogue,code})).status,200);
+ await act(a,'transfer',{targetId:b});
+ assert.equal((await act(a,'fill-bots')).status,400);
+ const bots=(await act(b,'fill-bots')).data.members.filter(m=>m.isBot);
+ assert.equal(bots.length,2);
+ for(const bot of bots)assert.equal((await act(b,'remove-bot',{targetId:bot.id})).status,200);
+ assert.equal((await game(c,'join',{...setup,code})).status,200);
+ assert.equal((await game(d,'join',{...setup,code})).data.error,'FACTION_FULL');
+ assert.equal((await game(d,'join',{...rogue,code})).status,200);
+ for(const uid of [a,b,c,d])await act(uid,'ready',{ready:true});
+ let room=(await act(b,'start')).data;
+ assert.equal(room.match.players.length,4);
+ assert.equal(room.match.players[0].hand,undefined);
+ assert.equal(room.match.players[1].hand.length,2);
+ assert.equal((await act(b,'command',{command:{type:'roll'},commandId:'wrong'})).data.error,'NOT_YOUR_TURN');
+ // Play a real four-account match, with private hands and a shared outcome.
+ for(let i=0;i<210&&room.status==='PLAYING';i++){
+  const uid=room.match.players[room.match.turn].id;
+  const own=(await view(uid)).match,p=own.players[own.turn];
+  const command=own.phase==='ROLL'?{type:'roll'}:p.hand.length>=5?{type:'discard',cardId:p.hand[0]}:{type:'end'};
+  const result=await game(uid,'action',{code,type:'command',commandId:String(i),revision:own.revision??room.revision,command});
+  assert.equal(result.status,200,result.data.error);room=result.data;
+ }
+ assert.equal(room.status,'FINISHED');
+ assert.deepEqual((await view(a)).match.result,(await view(d)).match.result);
+ }finally{globalThis.fetch=actualFetch;await new Promise(resolve=>server.close(resolve));}});

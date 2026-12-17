@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {recoveryFailure,recoveryCallback,usedRecovery} from './recovery-status.mjs';
+test('expired/consumed token does not falsely distinguish what server does not distinguish',()=>{const s=recoveryFailure('otp_expired');assert.equal(s.state,'expired');assert.match(s.title,/หมดอายุหรือถูกใช้แล้ว/);});
+test('callback recognizes query and fragment errors even without description',()=>{assert.equal(recoveryCallback('?error_code=otp_expired','').error,'otp_expired');assert.equal(recoveryCallback('','#error=access_denied&error_code=otp_expired').error,'otp_expired');});
+test('fresh callbacks recognized but ordinary session is not a new callback',()=>{assert.equal(recoveryCallback('?code=sample','').fresh,true);assert.equal(recoveryCallback('','#type=recovery&access_token=sample').fresh,true);assert.equal(recoveryCallback('','').fresh,false);});
+test('success receipt text clearly prevents another submission',()=>{assert.equal(usedRecovery.state,'used');assert.match(usedRecovery.title,/เปลี่ยนรหัสผ่านไปแล้ว/);});

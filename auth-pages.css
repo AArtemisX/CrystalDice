@@ -1,0 +1,40 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  color: #315368;
+  background:
+    linear-gradient(90deg, rgba(238, 249, 255, .38), rgba(238, 249, 255, .58)),
+    url("assets/ai-district-login-bg.png") center / cover no-repeat fixed;
+}
+.auth-page [hidden] { display: none !important; }
+
+.auth-shell { width: min(100%, 560px); text-align: center; }
+.auth-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: #174f91; text-decoration: none; font-weight: 800; }
+.auth-brand img { width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(45, 118, 170, .2)); }
+.auth-card { padding: clamp(28px, 6vw, 48px); border: 3px solid rgba(255,255,255,.96); border-radius: 34px; background: rgba(255,255,255,.93); box-shadow: 0 28px 80px rgba(40,104,156,.24); backdrop-filter: blur(18px); }
+.auth-icon { width: 86px; height: 86px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 50%; color: #fff; background: linear-gradient(145deg,#49c9e8,#6bd363); box-shadow: 0 12px 30px rgba(73,191,195,.28); font-size: 42px; font-weight: 800; }
+.auth-icon[data-state="error"] { background: linear-gradient(145deg,#ff7c9d,#f1a450); }
+.auth-icon[data-state="loading"] { animation: auth-pulse 1.35s ease-in-out infinite; }
+.auth-card h1 { margin: 0 0 10px; color: #174f91; font-size: clamp(31px, 6vw, 48px); line-height: 1.15; }
+.auth-card > p { margin: 0 auto 24px; color: #708da1; line-height: 1.75; }
+.auth-actions { display: grid; gap: 12px; }
+.auth-action { min-height: 58px; display: flex; align-items: center; justify-content: center; padding: 0 24px; border: 0; border-radius: 18px; color: #6e5100; background: linear-gradient(180deg,#ffe36e,#ffc936); box-shadow: 0 7px 0 #e9aa19; text-decoration: none; font: 700 16px Kanit,sans-serif; cursor: pointer; }
+.auth-action.secondary { color: #32738e; background: #effaff; box-shadow: 0 5px 0 #d7ecf3; }
+.auth-form { display: grid; gap: 14px; text-align: left; }
+.auth-form label { color: #567488; font-weight: 600; }
+.auth-form input { width: 100%; min-height: 56px; padding: 0 18px; border: 2px solid #d9ebf1; border-radius: 16px; color: #315368; background: #fff; font: inherit; outline: none; }
+.auth-form input:focus { border-color: #40bfdf; box-shadow: 0 0 0 4px rgba(64,191,223,.14); }
+.auth-message { min-height: 24px; margin: 2px 0 0; color: #a7435d; text-align: center; }
+.auth-message.success { color: #4b9f47; }
+.auth-footnote { margin-top: 20px; color: #668ba4; font-size: 12px; }
+@keyframes auth-pulse { 50% { transform: scale(.92); opacity: .7; } }
+@media (max-width:560px) { .auth-page { padding:18px; }.auth-card { border-radius:26px; }.auth-brand img { width:62px;height:62px; } }
+
+/* Cozy account callbacks share the game's city backdrop and gold controls. */
+*{box-sizing:border-box}.auth-page{margin:0;font:400 16px/1.6 Kanit,sans-serif;min-height:100dvh;background:linear-gradient(120deg,#e4f7ff9c,#f2eaff9c),url('assets/ai-district-login-bg.png') center/cover no-repeat fixed}.auth-shell{width:min(100%,530px)}.auth-brand{margin-bottom:16px}.auth-card{position:relative;border:2px solid #fff;border-radius:30px;padding:30px 36px;background:linear-gradient(145deg,#fffffff5,#f4fbfff5);box-shadow:0 18px 60px #33568c26,0 5px 0 #cde6ed88}.auth-eyebrow{display:block;font-size:11px;font-weight:600;letter-spacing:1.8px;color:#6c9db2;margin-bottom:18px}.auth-card h1{font-size:clamp(26px,5vw,34px);line-height:1.35}.auth-icon{width:70px;height:70px;font-size:34px;border:5px solid #fff;margin-bottom:18px}.auth-card>p{font-size:14px;margin-bottom:22px}.auth-form{gap:9px}.auth-form label{font-size:14px}.auth-form input{min-width:0;min-height:48px;font-size:16px}.auth-form .auth-show-password{display:flex;align-items:center;gap:8px;font-weight:400;margin-top:5px}.auth-show-password input{width:18px;min-height:18px;height:18px;accent-color:#26a5c4}.auth-password-hint{color:#6b8a9e;font-size:12px}.auth-action{min-height:50px;border-radius:14px;transition:filter .15s}.auth-action:hover{filter:brightness(1.04)}.auth-action:focus-visible{outline:3px solid #209fc6;outline-offset:5px}.auth-action:disabled{opacity:.65;cursor:wait}.auth-message:empty{display:none}.auth-message{font-size:14px;padding:10px;border-radius:12px;background:#fff0f2}.auth-footnote{color:#3d637e;background:#ffffffa6;border-radius:20px;padding:5px 12px;display:inline-block}@media(max-width:560px){.auth-page{padding:18px 14px}.auth-card{padding:24px 20px}}@media(prefers-reduced-motion:reduce){.auth-icon[data-state=loading]{animation:none}.auth-action{transition:none}}
+
+@media(min-width:561px) and (max-height:800px){.auth-page{padding:16px}.auth-brand{margin-bottom:10px}.auth-brand img{width:54px;height:54px}.auth-card{padding:22px 32px}.auth-eyebrow{margin-bottom:12px}.auth-icon{width:58px;height:58px;font-size:28px;margin-bottom:12px}.auth-card>p{margin-bottom:16px}.auth-form{gap:7px}.auth-footnote{margin:14px 0 0}}
+
+.auth-link-policy{display:flex;justify-content:center;align-items:center;gap:8px;color:#397a92;background:#eaf8ff;border:1px solid #d0eaf4;padding:8px 12px;border-radius:12px;font-size:12px;margin:0 0 18px}.auth-icon[data-state=expired]{background:linear-gradient(145deg,#f2c76a,#e8a05c);box-shadow:0 12px 28px #d8a34324}.auth-icon[data-state=used]{background:linear-gradient(145deg,#54bfd2,#6dc6a0)}

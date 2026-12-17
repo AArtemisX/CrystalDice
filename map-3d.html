@@ -1,0 +1,6 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>AI World · AI District</title>
+<script>
+const params=new URLSearchParams(location.search);
+const code=params.get('room')||params.get('code');
+location.replace('ai-world.html'+(/^\d{8}$/.test(code)?'?room='+code:'')); 
+</script></head><body><a href="ai-world.html">เปิด AI World</a></body></html>

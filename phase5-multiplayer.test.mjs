@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PalaceSocialSpace} from './crystal-palace/social-space.mjs';
+import {followVisitor} from './crystal-palace/systems/visitor-motion.mjs';
+import {BoardBattleRooms} from './board-battle/online-rooms.mjs';
+
+const a={id:'a'}, b={id:'b'}, palace='1859';
+test('30 distinct arrivals, authoritative names and selectable sprites only',()=>{
+ const space=new PalaceSocialSpace();
+ for(let id=0;id<30;id++)space.join({id},{display_name:'Guest '+id},{palace,visit:'private',name:'spoof',characterId:id?'milo':'invalid'});
+ const {members}=space.snapshot(palace);
+ assert.equal(new Set(members.map(m=>m.x+','+m.z)).size,30);
+ assert.equal(members[0].name,'Guest 0');
+ assert.equal(members[0].characterId,'alexander');
+ assert.equal(members[1].characterId,'milo');
+ assert.ok(members.every(m=>!('visit' in m||'seen' in m)));
+ assert.throws(()=>space.join(a,{},{palace,channel:'1'}),/PALACE_FULL/);
+ assert.equal(space.join(a,{},{palace}).channel,'2','a 31st arrival opens channel 2 (plan item 7)');
+ assert.equal(space.join({id:0},{selected_character_code:'mamasan'},{palace}).members[0].characterId,'mamasan');
+});
+test('latest tab owns movement and leaving, rejoin renews presence and preserves height',()=>{
+ let now=0;
+ const space=new PalaceSocialSpace({now:()=>now});
+ const [spawn]=space.join(a,{},{palace,visit:'old'}).members;
+ const move={...spawn,y:1.5,visit:'old'};
+ space.move(a,move);
+ for(const y of [NaN,37,-13])assert.throws(()=>space.move(a,{...move,y}),/POSITION/);
+ assert.throws(()=>space.move(a,{...move,y:20}),/MOVEMENT/);
+ now=14000;
+ space.join(a,{},{palace,visit:'new'});
+ assert.throws(()=>space.move(a,move),/VISIT_REPLACED/);
+ space.leave(a,move);
+ now+=14000;
+ assert.equal(space.snapshot(palace).members[0].y,1.5);
+ now+=1001;
+ assert.equal(space.snapshot(palace).members.length,0);
+});
+test('remote avatars follow stairs and wrap heading by shortest angle',()=>{
+ const p={x:0,y:0,z:0,heading:Math.PI-.1};
+ const target={x:1,y:1,z:1,heading:-Math.PI+.1};
+ followVisitor(p,target,1/60);
+ assert.ok(p.moving&&p.y>0&&p.y<1&&p.heading>Math.PI-.1);
+ for(let i=0;i<90;i++)followVisitor(p,target,1/60);
+ assert.equal(p.y,1);assert.equal(p.moving,false);
+ followVisitor(p,{...target,x:15},1/60);
+ assert.equal(p.x,15);
+});
+test('presence does not change revisions, hands or command replay across reconnection',async()=>{
+ let now=0;
+ const rooms=new BoardBattleRooms({now:()=>now,random:()=>.35});
+ const {code}=rooms.create(a,{maxPlayers:2,characterId:'milo',faction:'Guardian'});
+ rooms.join(b,{code,characterId:'mamasan',faction:'Rogue'});
+ for(const user of [a,b])await rooms.act(user,code,{type:'ready',ready:true});
+ const start=await rooms.act(a,code,{type:'start',revision:rooms.get(code,a.id).revision});
+ const before=rooms.get(code,b.id);
+ assert.equal(start.match.players[1].hand,undefined);
+ now=15001;
+ assert.equal(rooms.get(code,a.id).members[1].connected,false);
+ assert.deepEqual(rooms.get(code,b.id).match,before.match);
+ assert.deepEqual(rooms.get(code,a.id),start);
+ const roll={type:'command',commandId:'one',revision:start.revision,command:{type:'roll'}};
+ const rolled=await rooms.act(a,code,roll);
+ assert.deepEqual(await rooms.act(a,code,roll),rolled);
+ const end=await rooms.act(a,code,{...roll,commandId:'two',revision:rolled.revision,command:{type:'end'}});
+ assert.equal(end.match.players[end.match.turn].id,b.id);
+});
+test('bot seats stay connected',async()=>{
+ let now=0;
+ const rooms=new BoardBattleRooms({now:()=>now});
+ const {code}=rooms.create(a,{maxPlayers:4,characterId:'milo',faction:'Guardian'});
+ await rooms.act(a,code,{type:'fill-bots'});
+ now+=30000;
+ assert.equal(rooms.get(code,a.id).members.filter(m=>m.isBot&&m.connected).length,3);
+});

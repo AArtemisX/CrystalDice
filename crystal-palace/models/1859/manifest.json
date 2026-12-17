@@ -1,0 +1,839 @@
+{
+  "model": "Crystal Palace, Sydenham, 1859",
+  "unit": "metre",
+  "gltf_up": "Y",
+  "zone_axis": "X",
+  "source_triangles": 2779240,
+  "partitioned_long_objects": 7,
+  "zones": [
+    {
+      "name": "Z01",
+      "bays": 6,
+      "bay_limits_x_m": [
+        -245.05920000000003,
+        -201.16800000000003
+      ],
+      "bounds_blender_m": [
+        [
+          -259.0799865722656,
+          -47.69612121582031,
+          -8.877300262451172
+        ],
+        [
+          -201.1375274658203,
+          54.869895935058594,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z01.glb",
+          "bytes": 8826260,
+          "triangles": 246926,
+          "nodes": 83,
+          "primitives": 84,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall"
+          ],
+          "instances": 569
+        },
+        "1": {
+          "file": "lod1/Z01.glb",
+          "bytes": 1531344,
+          "triangles": 21336,
+          "nodes": 65,
+          "primitives": 65,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass",
+            "M_Timber_Wall"
+          ],
+          "instances": 569
+        },
+        "2": {
+          "file": "lod2/Z01.glb",
+          "bytes": 505896,
+          "triangles": 2426,
+          "nodes": 12,
+          "primitives": 12,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade",
+            "M_Timber_Wall"
+          ],
+          "instances": 12
+        }
+      }
+    },
+    {
+      "name": "Z02",
+      "bays": 4,
+      "bay_limits_x_m": [
+        -201.16800000000003,
+        -171.90720000000002
+      ],
+      "bounds_blender_m": [
+        [
+          -203.6642303466797,
+          -47.61280822753906,
+          -8.877300262451172
+        ],
+        [
+          -171.87672424316406,
+          73.60743713378906,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z02.glb",
+          "bytes": 9095712,
+          "triangles": 212096,
+          "nodes": 75,
+          "primitives": 78,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall",
+            "Terrace · bottle-green iron",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 369
+        },
+        "1": {
+          "file": "lod1/Z02.glb",
+          "bytes": 3502280,
+          "triangles": 47514,
+          "nodes": 63,
+          "primitives": 65,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass",
+            "M_Timber_Wall",
+            "M_Iron_Girder_Rib",
+            "Terrace · bottle-green iron",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 369
+        },
+        "2": {
+          "file": "lod2/Z02.glb",
+          "bytes": 1099420,
+          "triangles": 2768,
+          "nodes": 14,
+          "primitives": 16,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade",
+            "M_Iron_Exterior",
+            "M_Timber_Wall",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 7
+        }
+      }
+    },
+    {
+      "name": "Z03",
+      "bays": 8,
+      "bay_limits_x_m": [
+        -171.90720000000002,
+        -113.38560000000001
+      ],
+      "bounds_blender_m": [
+        [
+          -172.0545196533203,
+          -47.69612121582031,
+          -8.877300262451172
+        ],
+        [
+          -113.35511779785156,
+          47.69612121582031,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z03.glb",
+          "bytes": 9179624,
+          "triangles": 289496,
+          "nodes": 81,
+          "primitives": 82,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall"
+          ],
+          "instances": 724
+        },
+        "1": {
+          "file": "lod1/Z03.glb",
+          "bytes": 1503264,
+          "triangles": 24808,
+          "nodes": 57,
+          "primitives": 57,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass"
+          ],
+          "instances": 724
+        },
+        "2": {
+          "file": "lod2/Z03.glb",
+          "bytes": 496468,
+          "triangles": 2568,
+          "nodes": 11,
+          "primitives": 11,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade"
+          ],
+          "instances": 16
+        }
+      }
+    },
+    {
+      "name": "Z04",
+      "bays": 10,
+      "bay_limits_x_m": [
+        -113.38560000000001,
+        -40.2336
+      ],
+      "bounds_blender_m": [
+        [
+          -113.53292083740234,
+          -47.69612121582031,
+          -8.877300262451172
+        ],
+        [
+          -32.88792037963867,
+          47.69612121582031,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z04.glb",
+          "bytes": 10539316,
+          "triangles": 374720,
+          "nodes": 95,
+          "primitives": 96,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall"
+          ],
+          "instances": 957
+        },
+        "1": {
+          "file": "lod1/Z04.glb",
+          "bytes": 1601404,
+          "triangles": 31796,
+          "nodes": 65,
+          "primitives": 65,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass"
+          ],
+          "instances": 957
+        },
+        "2": {
+          "file": "lod2/Z04.glb",
+          "bytes": 504212,
+          "triangles": 3080,
+          "nodes": 13,
+          "primitives": 13,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade"
+          ],
+          "instances": 20
+        }
+      }
+    },
+    {
+      "name": "Z05",
+      "bays": 11,
+      "bay_limits_x_m": [
+        -40.2336,
+        40.2336
+      ],
+      "bounds_blender_m": [
+        [
+          -40.335201263427734,
+          -58.52159881591797,
+          -8.877300262451172
+        ],
+        [
+          40.26408004760742,
+          85.77664947509766,
+          56.14111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z05.glb",
+          "bytes": 18723700,
+          "triangles": 555088,
+          "nodes": 136,
+          "primitives": 140,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall",
+            "Terrace · bottle-green iron",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 910
+        },
+        "1": {
+          "file": "lod1/Z05.glb",
+          "bytes": 6668668,
+          "triangles": 125372,
+          "nodes": 103,
+          "primitives": 105,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass",
+            "M_Timber_Wall",
+            "M_Iron_Girder_Rib",
+            "Terrace · bottle-green iron",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 910
+        },
+        "2": {
+          "file": "lod2/Z05.glb",
+          "bytes": 1259564,
+          "triangles": 7964,
+          "nodes": 25,
+          "primitives": 27,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "M_Iron_Exterior",
+            "facade",
+            "M_Timber_Wall",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 22
+        }
+      }
+    },
+    {
+      "name": "Z06",
+      "bays": 10,
+      "bay_limits_x_m": [
+        40.2336,
+        113.38560000000001
+      ],
+      "bounds_blender_m": [
+        [
+          32.88792037963867,
+          -47.69612121582031,
+          -8.877300262451172
+        ],
+        [
+          113.53292083740234,
+          47.69612121582031,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z06.glb",
+          "bytes": 10538448,
+          "triangles": 374720,
+          "nodes": 95,
+          "primitives": 96,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall"
+          ],
+          "instances": 957
+        },
+        "1": {
+          "file": "lod1/Z06.glb",
+          "bytes": 1601380,
+          "triangles": 31796,
+          "nodes": 65,
+          "primitives": 65,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass"
+          ],
+          "instances": 957
+        },
+        "2": {
+          "file": "lod2/Z06.glb",
+          "bytes": 504100,
+          "triangles": 3080,
+          "nodes": 13,
+          "primitives": 13,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade"
+          ],
+          "instances": 20
+        }
+      }
+    },
+    {
+      "name": "Z07",
+      "bays": 8,
+      "bay_limits_x_m": [
+        113.38560000000001,
+        171.90720000000002
+      ],
+      "bounds_blender_m": [
+        [
+          113.28399658203125,
+          -47.69612121582031,
+          -8.877300262451172
+        ],
+        [
+          172.0545196533203,
+          47.69612121582031,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z07.glb",
+          "bytes": 9180532,
+          "triangles": 289496,
+          "nodes": 81,
+          "primitives": 82,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall"
+          ],
+          "instances": 724
+        },
+        "1": {
+          "file": "lod1/Z07.glb",
+          "bytes": 1502972,
+          "triangles": 24808,
+          "nodes": 57,
+          "primitives": 57,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass"
+          ],
+          "instances": 724
+        },
+        "2": {
+          "file": "lod2/Z07.glb",
+          "bytes": 496528,
+          "triangles": 2568,
+          "nodes": 11,
+          "primitives": 11,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade"
+          ],
+          "instances": 16
+        }
+      }
+    },
+    {
+      "name": "Z08",
+      "bays": 4,
+      "bay_limits_x_m": [
+        171.90720000000002,
+        201.16800000000003
+      ],
+      "bounds_blender_m": [
+        [
+          171.80560302734375,
+          -47.61280822753906,
+          -8.877300262451172
+        ],
+        [
+          203.6642303466797,
+          73.60743713378906,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z08.glb",
+          "bytes": 9067136,
+          "triangles": 211398,
+          "nodes": 76,
+          "primitives": 79,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall",
+            "Terrace · bottle-green iron",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 369
+        },
+        "1": {
+          "file": "lod1/Z08.glb",
+          "bytes": 3501680,
+          "triangles": 47368,
+          "nodes": 64,
+          "primitives": 66,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass",
+            "M_Timber_Wall",
+            "M_Iron_Girder_Rib",
+            "Terrace · bottle-green iron",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 369
+        },
+        "2": {
+          "file": "lod2/Z08.glb",
+          "bytes": 1097504,
+          "triangles": 2728,
+          "nodes": 14,
+          "primitives": 16,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade",
+            "M_Iron_Exterior",
+            "M_Timber_Wall",
+            "Terrace · coursed ashlar",
+            "Terrace · honed limestone"
+          ],
+          "instances": 7
+        }
+      }
+    },
+    {
+      "name": "Z09",
+      "bays": 6,
+      "bay_limits_x_m": [
+        201.16800000000003,
+        245.05920000000003
+      ],
+      "bounds_blender_m": [
+        [
+          201.06640625,
+          -47.69612121582031,
+          -8.877300262451172
+        ],
+        [
+          245.0927276611328,
+          54.869895935058594,
+          36.6339111328125
+        ]
+      ],
+      "lod": {
+        "0": {
+          "file": "lod0/Z09.glb",
+          "bytes": 8884784,
+          "triangles": 249170,
+          "nodes": 78,
+          "primitives": 79,
+          "materials": [
+            "M_Iron_Girder_Rib",
+            "M_Vault_Soffit",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass_clear",
+            "M_Timber_Wall"
+          ],
+          "instances": 569
+        },
+        "1": {
+          "file": "lod1/Z09.glb",
+          "bytes": 1515164,
+          "triangles": 21252,
+          "nodes": 60,
+          "primitives": 60,
+          "materials": [
+            "lattice",
+            "wood",
+            "M_Iron_Exterior",
+            "M_Iron_Interior_Column",
+            "M_Masonry",
+            "glass",
+            "M_Timber_Wall"
+          ],
+          "instances": 569
+        },
+        "2": {
+          "file": "lod2/Z09.glb",
+          "bytes": 502092,
+          "triangles": 2430,
+          "nodes": 10,
+          "primitives": 10,
+          "materials": [
+            "wood",
+            "M_Masonry",
+            "facade"
+          ],
+          "instances": 12
+        }
+      }
+    }
+  ],
+  "totals": {
+    "LOD0": {
+      "glb_bytes": 94035512,
+      "triangles": 2803110
+    },
+    "LOD1": {
+      "glb_bytes": 22928156,
+      "triangles": 376050
+    },
+    "LOD2": {
+      "glb_bytes": 6465784,
+      "triangles": 29612
+    }
+  },
+  "native_blend_bytes": 25823484,
+  "edition": "Phase 9 | approved 1859 palace and interpretive landscape park",
+  "lighting": {
+    "sun_glb": "lighting/afternoon_sun.glb",
+    "environment": "lighting/spruit_sunrise.exr",
+    "environment_strength": 0.72,
+    "environment_mapping_z_radians_blender": -2.9238319396972656
+  },
+  "shared_site": {
+    "file": "site/first_terrace.glb",
+    "bytes": 959564,
+    "unit": "metre",
+    "load_once_per_scene": true
+  },
+  "shared_garden": {
+    "lod": {
+      "0": {
+        "file": "garden/european_garden.glb",
+        "bytes": 5584632,
+        "triangles": 2301174,
+        "unique_mesh_triangles": 95384,
+        "mesh_objects": 1156
+      },
+      "1": {
+        "file": "garden/european_garden_lod1.glb",
+        "bytes": 5079704,
+        "triangles": 540866,
+        "unique_mesh_triangles": 77642,
+        "mesh_objects": 1156
+      },
+      "2": {
+        "file": "garden/european_garden_lod2.glb",
+        "bytes": 3915780,
+        "triangles": 80905,
+        "unique_mesh_triangles": 50373,
+        "mesh_objects": 46
+      }
+    },
+    "meadow_patches": 1111,
+    "flowering_stems": 18887,
+    "fountain_xy_blender_m": [
+      0,
+      145.40704872370048
+    ],
+    "unit": "metre",
+    "design": "interpretive European garden"
+  },
+  "landscape_park": {
+    "source": "Interpretive landscape, original design",
+    "extents_blender_m": [
+      -387,
+      387,
+      -165,
+      399
+    ],
+    "lake_surface_m2": 13648,
+    "lake_dimensions_m": [
+      198.10000610351562,
+      94.30000305175781
+    ],
+    "pavilions": 2,
+    "benches": 6,
+    "perimeter_walk_m": 1636,
+    "new_trees": 579,
+    "flowering_shrubs": 357,
+    "new_meadow_drifts": 11,
+    "flower_patches": 830,
+    "lod": {
+      "0": {
+        "file": "park/park_lod0.glb",
+        "bytes": 6277768,
+        "mesh_objects": 2022,
+        "triangles": 10406859
+      },
+      "1": {
+        "file": "park/park_lod1.glb",
+        "bytes": 3814460,
+        "mesh_objects": 2022,
+        "triangles": 1866981
+      },
+      "2": {
+        "file": "park/park_lod2.glb",
+        "bytes": 3388832,
+        "mesh_objects": 2022,
+        "triangles": 441680
+      }
+    }
+  },
+  "collision": {
+    "file": "collision/building.glb",
+    "purpose": "Optional building and terrace access physics",
+    "mesh_objects": 64
+  },
+  "assembled_visual_levels": [
+    {
+      "detail": 0,
+      "triangles": 15512791,
+      "glb_bytes": 106857944,
+      "files": [
+        "lod0/Z01.glb",
+        "lod0/Z02.glb",
+        "lod0/Z03.glb",
+        "lod0/Z04.glb",
+        "lod0/Z05.glb",
+        "lod0/Z06.glb",
+        "lod0/Z07.glb",
+        "lod0/Z08.glb",
+        "lod0/Z09.glb",
+        "site/first_terrace.glb",
+        "garden/european_garden.glb",
+        "park/park_lod0.glb",
+        "lighting/afternoon_sun.glb"
+      ]
+    },
+    {
+      "detail": 1,
+      "triangles": 2785545,
+      "glb_bytes": 32782352,
+      "files": [
+        "lod1/Z01.glb",
+        "lod1/Z02.glb",
+        "lod1/Z03.glb",
+        "lod1/Z04.glb",
+        "lod1/Z05.glb",
+        "lod1/Z06.glb",
+        "lod1/Z07.glb",
+        "lod1/Z08.glb",
+        "lod1/Z09.glb",
+        "site/first_terrace.glb",
+        "garden/european_garden_lod1.glb",
+        "park/park_lod1.glb",
+        "lighting/afternoon_sun.glb"
+      ]
+    },
+    {
+      "detail": 2,
+      "triangles": 553845,
+      "glb_bytes": 14730428,
+      "files": [
+        "lod2/Z01.glb",
+        "lod2/Z02.glb",
+        "lod2/Z03.glb",
+        "lod2/Z04.glb",
+        "lod2/Z05.glb",
+        "lod2/Z06.glb",
+        "lod2/Z07.glb",
+        "lod2/Z08.glb",
+        "lod2/Z09.glb",
+        "site/first_terrace.glb",
+        "garden/european_garden_lod2.glb",
+        "park/park_lod2.glb",
+        "lighting/afternoon_sun.glb"
+      ]
+    }
+  ]
+}

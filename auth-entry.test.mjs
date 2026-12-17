@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {runInNewContext} from 'node:vm';import {readFileSync} from 'node:fs';
+const script=readFileSync(new URL('./auth-entry.js',import.meta.url),'utf8');
+test('Google callback errors remain on login, never password recovery',()=>{assert.equal(route('/login.html?oauth=google#error=access_denied'),undefined);assert.equal(route('/login.html?oauth=google#access_token=example&type=bearer'),undefined);});
+function route(path){const u=new URL(path,'http://127.0.0.1:4174');let target;runInNewContext(script,{URLSearchParams,location:{pathname:u.pathname,search:u.search,hash:u.hash,replace:p=>target=p}});return target;}
+test('root recovery forwards intact fragment without consuming token',()=>{assert.equal(route('/#type=recovery&access_token=example&refresh_token=example'),'reset-password.html#type=recovery&access_token=example&refresh_token=example');});
+test('login recovery callback and expired URL go to recovery',()=>{assert.equal(route('/login.html#type=recovery&access_token=example'),'reset-password.html#type=recovery&access_token=example');assert.equal(route('/#error_code=otp_expired'),'reset-password.html#error_code=otp_expired');});
+test('signup and query callbacks retain all parameters',()=>{assert.equal(route('/?type=signup&code=example'),'confirm-email.html?type=signup&code=example');assert.equal(route('/?code=example'),'reset-password.html?code=example');});
+test('ordinary root goes to login while ordinary login stays',()=>{assert.equal(route('/'),'login.html');assert.equal(route('/dist/index.html'),'login.html');assert.equal(route('/login.html'),undefined);});

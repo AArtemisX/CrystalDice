@@ -1,0 +1,42 @@
+.learn-sheet{color:#213f4e;text-align:left;line-height:1.5;font:16px/1.5 Kanit,sans-serif;overflow-wrap:anywhere}
+.learn-sheet h2{font-size:clamp(19px,3vw,24px);line-height:1.35;margin:4px 0 6px}
+.learn-sheet small,.learn-topic{display:block;color:#166967;font-size:14px}
+.learn-sheet .learn-ref{font-size:14px;color:#536479;margin:0 0 14px}
+.learn-sheet ol{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:6px}
+.learn-sheet li{display:flex;align-items:center;gap:10px;background:white;border:1px solid #e1e9e5;padding:9px 11px;border-radius:14px}
+.learn-sheet li i{font:700 14px/26px sans-serif;flex:0 0 26px;text-align:center;border-radius:50%;color:#fff;background:#157471}
+.learn-sheet .practice{color:#9b4514}
+.learn-sheet .learn-insight,.learn-talk{padding:12px 14px;background:#def4ea;border-radius:14px;margin:10px 0 14px}
+.learn-talk{background:#fff0cf}
+.learn-sheet details{font-size:14px;margin:12px 0;color:#46616e}
+.learn-sheet summary{cursor:pointer;color:#196563}
+.learn-list{display:grid;gap:9px;margin:12px 0}
+.learn-list button{display:block;text-align:left;width:100%;white-space:normal}
+.learn-list small{display:block;color:inherit}
+#modal .line{flex-wrap:wrap;gap:10px;margin-top:14px}
+.learn-sheet+.actions,.learn-sheet+.line{margin-top:12px}
+.learn-dismiss{position:sticky;top:0;z-index:1;float:right;margin:0 0 4px 8px}
+.learn-dismiss button{min-width:42px;padding:4px 10px;font-size:22px}
+#modal .award{padding:10px;border-radius:12px;overflow:hidden;margin:0 0 10px}
+.lab-banner [data-reports]{display:block;margin-top:12px}
+@media(max-width:560px){#modal:has(.learn-sheet){padding:14px}.learn-sheet{font-size:15px}.learn-sheet li{padding:7px 9px}}
+
+dialog.field-sheet{background:#fffaf0;color:#214453;width:min(530px,94vw);box-sizing:border-box;max-height:90dvh;border:3px solid #ecc99a;border-radius:24px;padding:clamp(14px,4vw,26px);font:16px/1.55 Kanit,system-ui,sans-serif;box-shadow:0 20px 80px #13294355;overflow:auto}
+.field-sheet::backdrop{background:#102942aa}
+.field-sheet h2,.field-sheet p,.field-sheet small{color:#214453;margin:8px 0;line-height:1.45}
+.field-sheet h2{font-size:21px}
+.field-sheet button{border:1px solid #bfd8d7;background:#edf8f5;color:#154658;font:inherit;font-weight:600;border-radius:14px;padding:9px 13px;min-height:44px;margin:3px;cursor:pointer;box-shadow:none;white-space:normal}
+.field-sheet button:is(:hover,:focus-visible){outline:2px solid #db8e42}
+.field-sheet button.exit{float:right;font-size:21px;padding:4px 14px}
+.field-sheet button.primary,.field-sheet button.selected{background:#146860;color:white}
+.field-sheet button.quiet{background:transparent;font-size:14px;border:0}
+.field-sheet fieldset{margin:0;padding:0;border:0;min-width:0}
+.field-sheet fieldset button,.field-sheet button.folder{width:98%;text-align:left}
+.field-sheet label{display:block;padding:10px;background:#f9ebd6;border-radius:12px;margin-bottom:6px}
+.field-sheet input[type=range]{display:block;width:100%;accent-color:#127571;height:28px}
+.field-sheet .meters{display:grid;gap:7px;margin:12px 0;font-variant-numeric:tabular-nums}
+.field-sheet .meters b{float:right}
+.field-sheet .track{clear:both;border-radius:8px;background:#e5dfd6;overflow:hidden}
+.field-sheet .track i{display:block;height:8px;background:#6398c2}
+.field-sheet .track i.ok{background:#19836d}
+.field-sheet .track i.warn{background:#d97444}

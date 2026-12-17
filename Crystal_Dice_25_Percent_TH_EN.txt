@@ -1,0 +1,161 @@
+﻿บทพูดนำเสนอความก้าวหน้าปริญญานิพนธ์ 25%
+25% Thesis Progress Presentation
+Crystal Dice: Guardians & Rogues
+
+บทกล่าวเปิด (Opening)
+
+[ภาษาไทย]
+สวัสดีครับอาจารย์ทุกท่าน วันนี้พวกเราจะมานำเสนอความก้าวหน้าของโครงงาน Crystal Dice: Guardians & Rogues ในส่วนของความก้าวหน้า 25 เปอร์เซ็นต์ ซึ่งประกอบด้วยระบบหลักทั้งหมด 5 ส่วน ดังต่อไปนี้ครับ
+
+[English]
+Good morning, everyone. Today, we would like to present the 25% progress of our project, Crystal Dice: Guardians & Rogues. Our current development consists of five main systems.
+
+
+1. ระบบสมาชิกและโปรไฟล์ผู้เล่น (User Account and Player Profile System)
+
+1.1 ระบบสมาชิก (User Account System)
+
+[ภาษาไทย]
+ในส่วนแรกเป็นระบบสมาชิกครับ ผู้เล่นสามารถสมัครสมาชิก เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน รวมถึงสามารถตั้งรหัสผ่านใหม่ได้ในกรณีที่ลืมรหัสผ่าน โดยระบบนี้ใช้สำหรับจัดเก็บข้อมูลและความก้าวหน้าของผู้เล่นแต่ละคน
+
+[English]
+The first part is the user account system. Players can register, log in using their email and password, and reset their password if they forget it. This system allows us to store each player's information and progress.
+
+1.2 ระบบโปรไฟล์ (Player Profile System)
+
+[ภาษาไทย]
+ในส่วนของระบบโปรไฟล์ ผู้เล่นสามารถดูข้อมูลส่วนตัว ชื่อผู้เล่น ระดับเลเวล และค่าประสบการณ์ รวมถึงสามารถเปลี่ยนรูปโปรไฟล์จากรายการที่ระบบกำหนดไว้ได้ครับ
+
+[English]
+In the player profile system, players can view their personal information, username, level, and experience points. They can also change their profile picture by selecting one from the available options.
+
+
+2. ระบบหน้าหลักของเกม (Game Lobby System)
+
+2.1 หน้า Lobby (Game Lobby)
+
+[ภาษาไทย]
+หลังจากเข้าสู่ระบบ ผู้เล่นจะเข้าสู่ Crystal Palace ซึ่งเป็นหน้าหลักของเกมในรูปแบบพื้นที่สามมิติ ผู้เล่นสามารถเดินสำรวจพื้นที่ เข้าถึงกิจกรรมการเรียนรู้ เลือกตัวละคร เปิดคลังการ์ด และเข้าสู่เกมกระดานได้จากพื้นที่แห่งนี้ครับ
+
+[English]
+After logging in, players enter Crystal Palace, which serves as the main lobby of the game. It is a three-dimensional environment where players can explore, access learning activities, select characters, view their card collection, and enter the board game.
+
+2.2 ข้อมูลผู้เล่น (Player Information)
+
+[ภาษาไทย]
+บริเวณหน้าหลักจะแสดงข้อมูลของผู้เล่น ได้แก่ ชื่อ รูปโปรไฟล์ ระดับเลเวล ค่าประสบการณ์ และจำนวน Crystal ที่สะสมไว้ นอกจากนี้ผู้เล่นยังสามารถตรวจสอบภารกิจและความก้าวหน้าในการเรียนรู้ของตนเองได้ครับ
+
+[English]
+The lobby displays the player's name, profile picture, level, experience points, and Crystal balance. Players can also check their missions and track their learning progress.
+
+
+3. ระบบตัวละคร (Character System)
+
+[ภาษาไทย]
+ในส่วนของระบบตัวละคร ปัจจุบันเกมของเรามีตัวละครทั้งหมด 9 ตัว โดยตัวละครแต่ละตัวมีความสามารถเฉพาะตัวที่แตกต่างกัน และสามารถเล่นได้ทั้งฝ่าย Guardian และ Rogue
+
+ผู้เล่นจะต้องทำภารกิจการเรียนรู้ประจำตัวละครตามกระบวนการ 5E เพื่อปลดล็อกความสามารถของตัวละครนั้น ซึ่งเป็นการสร้างแรงจูงใจให้ผู้เล่นเกิดการเรียนรู้ผ่านการเล่นเกมครับ
+
+[English]
+Our game currently features nine playable characters. Each character has unique abilities and can be played on either the Guardian or Rogue team.
+
+Players must complete character-specific learning missions based on the 5E learning model to unlock their abilities. This encourages players to learn through gameplay.
+
+
+4. ระบบห้องและการเล่นเกม (Game Room and Gameplay System)
+
+[ภาษาไทย]
+ในส่วนของระบบห้อง ผู้เล่นสามารถสร้างห้อง เข้าร่วมห้องด้วยรหัสห้อง ตั้งรหัสผ่าน และเพิ่มผู้เล่นอัตโนมัติหรือ Bot ได้ โดยรองรับผู้เล่นในรูปแบบ 1 ต่อ 1 และ 2 ต่อ 2
+
+เมื่อผู้เล่นทุกคนพร้อม ระบบจะเข้าสู่เกมกระดานสามมิติที่ประกอบด้วยช่องทั้งหมด 32 ช่อง ผู้เล่นจะผลัดกันทอยลูกเต๋า เดินตัวหมาก ใช้การ์ดพลัง และใช้ความสามารถของตัวละครเพื่อบรรลุเป้าหมายของฝ่ายตนเอง
+
+โดยฝ่าย Guardian มีหน้าที่ปกป้องระบบ AI ส่วนฝ่าย Rogue มีเป้าหมายในการโจมตีและเข้าควบคุมระบบครับ
+
+[English]
+In the game room system, players can create a room, join a room using a room code, set a password, and add computer-controlled players, or bots. The game supports both one-versus-one and two-versus-two matches.
+
+Once all players are ready, the game begins on a three-dimensional board consisting of 32 spaces. Players take turns rolling dice, moving their characters, using action cards, and activating character abilities to achieve their team's objectives.
+
+The Guardian team is responsible for protecting the AI system, while the Rogue team aims to disrupt and take control of it.
+
+
+5. ระบบการเรียนรู้แบบ 5E เบื้องต้น (Basic 5E Learning System)
+
+[ภาษาไทย]
+สำหรับส่วนสุดท้าย เป็นระบบการเรียนรู้แบบ 5E ซึ่งเป็นกระบวนการเรียนรู้แบบสืบเสาะหาความรู้ 5 ขั้นตอน โดยพวกเราได้นำมาประยุกต์ใช้กับกิจกรรมภายในเกม เพื่อส่งเสริมความเข้าใจด้านจริยธรรมและผลกระทบของปัญญาประดิษฐ์
+
+ตัวอย่างที่นำมาสาธิตคือภารกิจสืบคดี “กล้องตาบอดยามค่ำ” ซึ่งมีขั้นตอนดังนี้ครับ
+
+[English]
+The final part is the 5E learning system, an inquiry-based learning model consisting of five stages. We have applied this model to in-game activities to enhance players' understanding of artificial intelligence ethics and its impacts.
+
+For example, we will demonstrate an investigation mission called “The Night-Blind Camera.”
+
+ขั้นที่ 1 — Engage (สร้างความสนใจ)
+
+[ภาษาไทย]
+ผู้เล่นพบเหตุการณ์ที่กล้อง AI ไม่สามารถตรวจจับนักเรียนในเวลากลางคืนได้ และเริ่มตั้งสมมติฐานเกี่ยวกับสาเหตุของปัญหา
+
+[English]
+Players encounter a situation where an AI camera fails to detect students at night. They begin to form a hypothesis about the cause of the problem.
+
+ขั้นที่ 2 — Explore (สำรวจและค้นหา)
+
+[ภาษาไทย]
+ผู้เล่นเดินสำรวจภายในวังเพื่อรวบรวมและตรวจสอบหลักฐานที่เกี่ยวข้องกับความผิดปกติของระบบ AI
+
+[English]
+Players explore the palace to collect and examine evidence related to the AI system's failure.
+
+ขั้นที่ 3 — Explain (อธิบายและลงข้อสรุป)
+
+[ภาษาไทย]
+ผู้เล่นนำหลักฐานที่รวบรวมได้มาเชื่อมโยงและวิเคราะห์ เพื่ออธิบายว่าสาเหตุของปัญหาเกิดจากข้อมูลฝึกสอน AI ที่ไม่ครอบคลุมสภาพแวดล้อมที่หลากหลาย
+
+[English]
+Players connect and analyze the collected evidence to explain how a lack of diversity in the AI training data caused the problem.
+
+ขั้นที่ 4 — Elaborate (ขยายความรู้)
+
+[ภาษาไทย]
+ผู้เล่นทดลองปรับปรุงชุดข้อมูลสำหรับฝึกสอน AI โดยเพิ่มข้อมูลในสภาพแวดล้อมที่แตกต่างกัน เช่น เวลากลางคืน ฝนตก และหมอกลง
+
+[English]
+Players improve the AI training dataset by adding examples from different conditions, such as nighttime, rain, and fog.
+
+ขั้นที่ 5 — Evaluate (ประเมินผล)
+
+[ภาษาไทย]
+ผู้เล่นนำความรู้ที่ได้รับไปแก้ไขสถานการณ์ใหม่ โดยระบบจะประเมินผลจากการปฏิบัติภารกิจ พร้อมแสดงผลการเรียนรู้และมอบรางวัลให้แก่ผู้เล่นครับ
+
+[English]
+Players apply what they have learned to solve a new situation. The system evaluates their performance, displays their learning results, and provides in-game rewards.
+
+สรุประบบการเรียนรู้ (Learning System Summary)
+
+[ภาษาไทย]
+ปัจจุบันพวกเราได้พัฒนากิจกรรมการเรียนรู้ทั้งหมด 27 ภารกิจ ประกอบด้วยภารกิจตัวละคร 9 ภารกิจ ภารกิจการ์ดพลัง 12 ภารกิจ และภารกิจสืบคดี 6 ภารกิจ โดยเน้นให้ผู้เรียนได้ลงมือปฏิบัติ วิเคราะห์หลักฐาน ทดลอง และตัดสินใจด้วยตนเองครับ
+
+[English]
+We have currently developed 27 learning missions, including nine character missions, twelve action card missions, and six investigation missions. These activities focus on hands-on learning, evidence analysis, experimentation, and independent decision-making.
+
+
+บทกล่าวปิด (Closing)
+
+[ภาษาไทย]
+ทั้งหมดนี้เป็นความก้าวหน้าของโครงงานในรอบ 25 เปอร์เซ็นต์ครับ ในขั้นตอนต่อไป พวกเราจะพัฒนาระบบการเล่นเกมและกิจกรรมการเรียนรู้ให้สมบูรณ์มากยิ่งขึ้น รวมถึงปรับปรุงระบบประเมินผลให้สอดคล้องกับวัตถุประสงค์ของโครงงาน
+
+ขอบคุณครับ
+
+[English]
+This concludes our 25% project progress presentation. In the next stage, we will continue improving the gameplay and learning activities, as well as developing the assessment system to align with our project objectives.
+
+Thank you for your attention.
+
+
+หมายเหตุสำหรับซ้อมนำเสนอ (ไม่ต้องอ่านออกเสียง)
+ระยะเวลานำเสนอโดยประมาณ
+- ภาษาไทย 4–5 นาที
+- ภาษาอังกฤษ 5–6 นาที
+- พร้อมสาธิตระบบเกม 8–10 นาที
+เน้นข้อ 5 เพื่อแสดงการประยุกต์ใช้กระบวนการเรียนรู้ 5E ในเกม

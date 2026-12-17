@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#eafaff" />
+  <title>เรียนรู้โลกของ AI — Ai District</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/ai-district-logo.png" />
+  <link rel="stylesheet" href="style.css?v=20261014-phase5b" />
+  <link rel="stylesheet" href="stage5.css?v=20261012-stage5" /><link rel="stylesheet" href="cozy-theme.css?v=cozy-2" />
+  <script type="module" src="learning.js?v=20261014-phase5b"></script>
+<link rel="stylesheet" href="friend-room-ui.css?v=invite-visibility-20261016"><script type="module" src="friend-room-ui.js?v=invite-visibility-20261016"></script><link rel="stylesheet" href="avatar-picker.css?v=avatars12-20261016"><script type="module" src="avatar-picker.js?v=avatars12-20261016"></script></head>
+<body class="learning-hub-page">
+  <div class="noise" aria-hidden="true"></div><div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
+  <main class="flow-screen">
+    <header class="lobby-header">
+      <a class="brand compact" href="crystal-palace.html"><img class="brand-logo" src="assets/ai-district-logo.png" alt="Ai District" /><span>Ai District</span></a>
+      <nav><a href="crystal-palace.html">ล็อบบี้</a><a href="power-lab.html">การ์ดและภารกิจ</a><a class="nav-active" href="learning.html">บทเรียน</a><a href="card-inventory.html">คลังการ์ด</a><a href="friends.html">เพื่อน</a><a href="ai-world.html">AI World</a></nav>
+      <div class="profile-mini"><div class="avatar" data-player-avatar>P</div><div><strong data-player-name>PLAYER</strong><small><i></i> ออนไลน์</small></div><button id="logout-button" class="logout-button">↪</button></div>
+    </header>
+    <div class="learning-hub-shell">
+      <section class="learning-hub-hero">
+        <div><p class="step">INTERACTIVE LEARNING WORLD</p><h1>เรียนรู้โลกของ AI</h1><p>เลือกพื้นที่ที่สนใจ เรียนผ่านภารกิจ และกลับมาเรียนต่อได้ทุกเมื่อ</p></div>
+        <div class="hub-progress-card"><div class="hub-progress-ring" id="hub-progress-ring"><strong id="learning-percent">0%</strong><span>ภาพรวม</span></div><div><b id="learning-summary">ยังไม่เริ่มภารกิจ</b><small id="learning-active-time">เวลาเรียนแบบมีส่วนร่วม 0 นาที</small></div></div>
+      </section>
+      <section class="learning-map" aria-labelledby="district-map-title">
+        <div class="learning-map-heading"><div><p class="step">DISTRICT MAP</p><h2 id="district-map-title">เลือกพื้นที่การเรียนรู้</h2></div><p>บทเรียนทุกพื้นที่เปิดให้เลือกอย่างอิสระ</p></div>
+        <div id="district-map" class="district-map-grid"></div>
+      </section>
+      <section class="lesson-catalog" aria-labelledby="lesson-catalog-title">
+        <div class="lesson-catalog-heading"><div><p class="step" id="catalog-district-label">ALL DISTRICTS</p><h2 id="lesson-catalog-title">ภารกิจทั้งหมด</h2></div><div class="learning-filter-stack"><label class="grade-filter-label" for="grade-filter"><span>ระดับชั้น</span><select id="grade-filter"><option value="all">ม.1–ม.6</option><option value="1">ม.1</option><option value="2">ม.2</option><option value="3">ม.3</option><option value="4">ม.4</option><option value="5">ม.5</option><option value="6">ม.6</option></select></label><div class="learning-filter-row" aria-label="กรองตามสถานะ"><button type="button" data-filter="all" class="active" aria-pressed="true">ทั้งหมด</button><button type="button" data-filter="in_progress" aria-pressed="false">กำลังเรียน</button><button type="button" data-filter="completed" aria-pressed="false">เรียนจบ</button></div></div></div>
+        <aside class="mission-preview-entry" aria-labelledby="mission-02-preview-title">
+          <div class="mission-preview-portrait"><img src="assets/Nancy.png" alt="Nancy ตัวละครหลัก Mission Story 02" width="1058" height="1486" /></div>
+          <div class="mission-preview-copy"><small>STORY MISSION 02 · SMART ACADEMY</small><h3 id="mission-02-preview-title">คะแนนที่มองไม่เห็น</h3><p>ตรวจเกณฑ์การประเมิน คำอธิบายผล และสิทธิ์อุทธรณ์ร่วมกับ Nancy</p><div><span>Algorithmic Fairness</span><span>Explainability</span><span>Human Oversight</span></div></div>
+          <div class="mission-preview-action"><b>Preview — ยังไม่เปิดรับรางวัล</b><span>Nancy ยังเป็นตัวละคร Locked</span><a href="lesson-player.html?preview=mission-story-02-nancy-draft">เริ่ม Mission Preview <span>→</span></a></div>
+        </aside>
+        <aside class="mission-preview-entry" aria-labelledby="chapter01-title"><div class="mission-preview-portrait"><img src="assets/Alexander.png" alt="Alexander ผู้ช่วยสำรวจเมือง" /></div><div class="mission-preview-copy"><small>บทที่ 1 · รอบพัฒนา 1</small><h3 id="chapter01-title">เสียงกระซิบจากเมืองที่ไร้คำตอบ</h3><p>สำรวจสถานีกลางและตรวจคำตัดสินที่ไม่เป็นธรรมร่วมกับ Alexander และ AURA</p></div><div class="mission-preview-action"><b>ฉาก 1–2 · ยังไม่เปิดรับรางวัล</b><span>บันทึกในเครื่องนี้แยกตามบัญชี</span><a href="lesson-player.html?chapter=ai-district-ch01">เริ่มหรือเล่นบทที่ 1 ต่อ →</a></div></aside>
+        <div id="lesson-grid" class="hub-lesson-grid" aria-live="polite"><div class="social-loading">กำลังโหลดภารกิจ…</div></div>
+      </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

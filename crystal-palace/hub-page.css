@@ -1,0 +1,31 @@
+html.in-palace,html.in-palace body{background:#fff9ed;color:#263c59;min-width:0}
+.in-palace :is(.top,.card-vault-header,.card-vault-links,.album-header,.album-sandbox,.character-select-topbar,.character-select-hero,.lobby-header,.noise,.orb,.district-chat,.chat-widget,.chat-fab,#chat-widget,#friend-room-ui){display:none!important}
+.in-palace .card-inventory-shell,.in-palace .album-page-shell,.in-palace .character-select-shell{width:100%;padding:12px;margin:auto;box-sizing:border-box}
+.in-palace .card-vault-content,.in-palace .album-shelf{border:0;box-shadow:none;background:none;padding:6px}
+.in-palace .vault-card[hidden]{display:none}
+.in-palace .card-vault-heading{display:none}
+.hub-filter{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.hub-filter button{padding:8px 13px;font:500 14px Kanit,sans-serif;background:#f0e7d3;border-radius:16px;color:#264255;min-height:40px;border:0;cursor:pointer}
+.hub-filter button[aria-pressed=true]{color:white;background:#146964}
+.in-palace .mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.in-palace .lab-banner{margin-top:12px}
+.in-palace .character-gallery{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}
+@media(max-width:600px){.in-palace .mission-grid{grid-template-columns:1fr}.hub-filter button{padding:7px 8px;font-size:13px}.in-palace .card-inventory-shell{padding:4px}}
+
+/* Scroll only the roster. Keep the confirmation bar out of the scrolling layer. */
+.in-palace:has(.character-select-shell),.in-palace body:has(.character-select-shell){height:100%;min-height:0;overflow:hidden}
+.in-palace .character-select-shell{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.in-palace .character-gallery-section{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;box-shadow:none;scroll-padding-block:12px}
+.in-palace .character-confirm-bar{position:static;transform:none;width:100%;margin:0;box-sizing:border-box;box-shadow:0 2px 0 #d9c49a}
+.in-palace .locked-overlay,.in-palace .character-confirm-bar{-webkit-backdrop-filter:none;backdrop-filter:none}
+.in-palace .roster-card{transition:none}
+.in-palace .roster-card:hover{transform:none;border-color:#b2dccf}
+.in-palace .roster-card.is-selected{border-color:#3fbf8f}
+@media(max-width:760px),(max-height:500px){
+ .in-palace .character-select-shell{padding:5px}
+ .in-palace .character-confirm-bar{flex-direction:row;align-items:center;gap:6px;padding:7px 10px}
+ .in-palace .character-confirm-bar :is(small,#selection-note){display:none}
+ .in-palace .character-confirm-bar button{padding:8px 10px;min-height:42px;font-size:14px}
+ .in-palace .character-gallery-section{padding:10px}
+ .in-palace .character-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
